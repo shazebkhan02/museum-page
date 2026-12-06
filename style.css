@@ -1,0 +1,308 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --page-bg: #191d1a;
+    --nav-bg: #20231f;
+    --cream: #e8dfcd;
+    --sand: #c9b99f;
+    --clay: #a8795f;
+    --text: #292923;
+    --border: #777467;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: "Inter", sans-serif;
+    padding: 24px;
+}
+
+.page {
+    width: min(100%, 1400px);
+    margin: 0 auto;
+}
+
+.navbar {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.logo {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.nav-links a,
+.contact-link {
+    color: #d5cbb8;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 9px 18px;
+    border: 1px solid #777467;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.contact-link:hover {
+    background: var(--cream);
+    color: var(--text);
+}
+
+.nav-links .active {
+    background: #d8cfbd;
+    color: var(--text);
+}
+
+.contact-link {
+    white-space: nowrap;
+}
+
+.museum-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.6fr 0.8fr;
+    grid-template-rows: 166px 1fr;
+    gap: 12px;
+}
+
+.card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+}
+
+.card h1,
+.card h2 {
+    font-size: 16px;
+    line-height: 1.3;
+    margin-top: 7px;
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-top: 10px;
+}
+
+.eyebrow {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 12px;
+    border: 1px solid #8b8578;
+    border-radius: 999px;
+    font-size: 9px;
+    line-height: 1;
+}
+
+.street-card {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    padding: 12px;
+}
+
+.card-content {
+    padding: 2px 0 10px;
+}
+
+.street-image {
+    width: 100%;
+    flex: 1;
+    min-height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.bread-card {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    grid-template-rows: 1fr auto;
+    column-gap: 14px;
+}
+
+.bread-copy {
+    align-self: center;
+}
+
+.bread-card > img {
+    width: 100%;
+    height: 100%;
+    min-height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.bread-card .card-footer {
+    grid-column: 1 / 3;
+}
+
+.portrait-card {
+    grid-column: 2;
+    grid-row: 2;
+    background: var(--clay);
+    padding: 12px;
+}
+
+.portrait-card > img {
+    width: 100%;
+    height: 150px;
+    margin-top: 8px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.portrait-card p,
+.painting-card p {
+    flex: 1;
+}
+
+.painting-card {
+    grid-column: 3;
+    grid-row: 2;
+    background: var(--sand);
+    padding: 12px;
+}
+
+.painting-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.painting-heading > img {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 12px -12px -12px;
+    padding: 12px;
+    border-top: 1px solid #9c9587;
+    color: inherit;
+    text-decoration: none;
+    font-size: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.card-footer:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  body {
+    padding: 16px;
+  }
+
+  .museum-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .street-card {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+
+  .bread-card {
+    grid-column: 2;
+    grid-row: auto;
+    min-height: 190px;
+  }
+
+  .portrait-card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .painting-card {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .nav-links a {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .logo {
+    flex: 1;
+  }
+
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    padding: 8px 12px;
+  }
+
+  .museum-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .street-card {
+    min-height: 430px;
+  }
+
+  .street-image {
+    min-height: 260px;
+  }
+
+  .bread-card {
+    min-height: 210px;
+  }
+
+  .portrait-card > img {
+    height: 200px;
+  }
+}
